@@ -1,13 +1,13 @@
-# Problem Alignment Matrix (Demo Dataset)
+# Problem Alignment Matrix (Demo Dataset — Real Open Access Papers)
 
-1. ***Performance Gap***: Existing CRDT implementations struggle with memory and sync efficiency on constrained mobile devices (`shapiro2011crdt`, `watanabe2023collabperf`, `kim2025edgecache`).
-2. ***Usability Gap***: Offline sync state and asynchronous merge conflicts are frequently opaque to end users (`chen2022syncux`, `bhat2024conflictui`, `kleppmann2019localfirst`).
-3. ***Evolution & Privacy Gap***: Client-side schema migrations and E2EE storage trade-offs lack unified validation (`litt2020cambria`, `alvarez2024privacy`, `santos2023offlinepwa`).
+1. ***Performance & Payload Gap***: Classic state-based CRDTs incur high bandwidth and memory overhead (`shapiro2011crdt`, `almeida2015delta`, `almeida2018delta`).
+2. ***Editing Semantics Gap***: Rich-text formatting, selective undo, and fast history replay remain complex in collaborative CRDT editors (`yu2015undo`, `litt2022peritext`, `gentle2025egwalker`).
+3. ***Trust & Ownership Gap***: Decentralized local-first systems need Byzantine fault tolerance without sacrificing offline usability (`kleppmann2019localfirst`, `kleppmann2022bft`, `almeida2024approaches`).
 
 ## Alignment Matrix
 
 | ID | Gap | Research Question (RQ) | Research Objective (RO) | Method / Artifact | Metrics & Target |
 | --- | --- | --- | --- | --- | --- |
-| **1** | *Performance Gap* | How can delta-state replication stay fast and compact on low-end mobile devices? | Benchmark and design a bounded-memory delta-state sync layer. | Prototype benchmark (`watanabe2023collabperf`, `kim2025edgecache`) | Peak RAM < 100 MB; sync latency < 1s |
-| **2** | *Usability Gap* | Which UI transparency patterns help users trust offline edits and resolve conflicts? | Design and evaluate human-centered sync-status and merge UI patterns. | Formative UX study (`chen2022syncux`, `bhat2024conflictui`) | Task success >= 85%; SUS >= 75 |
-| **3** | *Evolution & Privacy Gap* | How can schema migrations work safely across encrypted local-first replicas? | Implement a lens-based migration layer compatible with E2EE local storage. | Case study & fault tests (`litt2020cambria`, `alvarez2024privacy`) | 0 data loss across 3 schema versions |
+| **1** | *Performance & Payload Gap* | How can delta-state CRDTs minimize network payload and memory overhead? | Evaluate and optimize delta-state replication across realistic sync workloads. | Benchmark suite (`almeida2015delta`, `almeida2018delta`) | Reduced payload vs. full-state sync |
+| **2** | *Editing Semantics Gap* | How can collaborative CRDTs preserve rich-text intent and undo cleanly? | Compare rich-text and event-graph CRDT designs for collaborative editing. | Comparative prototype (`litt2022peritext`, `gentle2025egwalker`) | Intent preservation & fast replay |
+| **3** | *Trust & Ownership Gap* | How can local-first CRDT apps remain resilient to Byzantine or faulty peers? | Design an authenticated, local-first sync layer preserving user ownership. | Protocol analysis (`kleppmann2019localfirst`, `kleppmann2022bft`) | Tamper-evident causal consistency |

@@ -120,11 +120,11 @@ refgraph Check — Demo — Local-First Collaborative Apps
 │ Aligned Papers (Linked to Gap or RO) │           9 │
 │ Orphan Papers (0 Gap & 0 RO links)   │           1 │
 │ Missing Reading Notes                │           0 │
-│ Research Gaps / Challenges / Themes  │  6 / 3 / 14 │
+│ Research Gaps / Challenges / Themes  │  6 / 3 / 11 │
 │ RQs / ROs                            │       3 / 3 │
 │ Unresolved Citekeys                  │           0 │
 └──────────────────────────────────────┴─────────────┘
-Orphan papers: taylor2026fontaudit
+Orphan papers: malavolta2020pwa
 ```
 
 ---

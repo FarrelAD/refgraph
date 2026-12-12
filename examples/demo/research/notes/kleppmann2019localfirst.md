@@ -1,8 +1,8 @@
 # Paper Note: `kleppmann2019localfirst`
-- **Paper Type**: [x] Conceptual Model | [ ] Empirical Study
-- **Geographic / Domain Context**: Distributed Systems / Collaborative Software
-- **Themes Supported**: `Local-First`, `CRDTs`, `Sync UX`, `Privacy`
+- **Paper Type**: [x] Conceptual Model
+- **Geographic / Domain Context**: Collaborative Software / HCI
+- **Themes Supported**: `Local-First`, `CRDTs`, `Privacy`, `Collaborative Editing`
 - **Claims We Can Cite This Paper For**:
-  - Defines seven ideals for local-first software: no spinners, multi-device, offline work, seamless collaboration, longevity, privacy, and user ownership.
-  - Highlights CRDTs as a promising foundation for merging concurrent offline edits without a central authority.
-- **Critical Reflection / Gap Trigger**: Frames architectural principles well, but leaves mobile memory budgets and non-technical conflict UX open for empirical validation.
+  - Articulates the seven ideals of local-first software centered on user ownership, offline work, and seamless collaboration.
+  - Identifies CRDTs as a core building block for decentralized multi-device synchronization.
+- **Critical Reflection / Gap Trigger**: Vision paper motivating further engineering work on rich-text editing, memory efficiency, and Byzantine resilience.

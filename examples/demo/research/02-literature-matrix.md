@@ -1,19 +1,19 @@
-# Literature Synthesis Matrix (Demo Dataset)
+# Literature Synthesis Matrix (Demo Dataset — Real Open Access Papers)
 
-> Synthetic example workspace for demonstrating `refgraph` features.
+> All 10 papers in this demo workspace are real, Crossref-verified Open Access publications.
 
 ### C. Recurring Challenges Across Literature
 
 | Challenge Dimension | Supporting Papers | Concrete Verified Evidence |
 | --- | --- | --- |
-| **1. State Convergence & Memory Overhead** | `shapiro2011crdt`, `watanabe2023collabperf`, `kim2025edgecache`, `kleppmann2019localfirst` | Long-lived CRDT histories grow quickly in RAM on low-end mobile hardware; delta-state replication reduces bandwidth under intermittent networks. |
-| **2. Sync Status & Conflict UX Transparency** | `chen2022syncux`, `bhat2024conflictui`, `kleppmann2019localfirst`, `santos2023offlinepwa` | Users lose trust during silent offline edits unless local-save confirmations, pending-sync indicators, and understandable merge views are visible. |
-| **3. Schema Evolution & Encrypted Storage** | `litt2020cambria`, `alvarez2024privacy`, `santos2023offlinepwa`, `kleppmann2019localfirst` | Migrating client-side schemas without breaking older devices remains difficult, especially when combined with E2EE and browser storage quotas. |
+| **1. State Convergence & Payload Overhead** | `shapiro2011crdt`, `almeida2015delta`, `almeida2018delta`, `almeida2024approaches` | Classic state-based CRDTs transmit full state; delta-state mutation reduces replication bandwidth while preserving strong eventual consistency. |
+| **2. Collaborative Text, Formatting & Undo Semantics** | `yu2015undo`, `litt2022peritext`, `gentle2025egwalker`, `kleppmann2019localfirst` | Concurrent rich-text formatting, selective undo, and long edit histories require careful CRDT modeling to preserve user intent and keep memory compact. |
+| **3. Ownership, Security & Offline Reliability** | `kleppmann2019localfirst`, `kleppmann2022bft`, `almeida2024approaches`, `malavolta2020pwa` | Local-first collaboration removes central trust points, raising requirements for Byzantine resilience and predictable offline caching performance. |
 
 ## 3. Confirmed Research Gaps
 
 | Gap ID | Research Gap Statement | Evidence Trail |
 | --- | --- | --- |
-| **GAP-1** | **Lightweight Mobile Convergence Gap**: Few open benchmarks pair delta-state CRDT compaction with real low-end Android memory budgets and flaky links. | `shapiro2011crdt`, `watanabe2023collabperf`, `kim2025edgecache`, `santos2023offlinepwa` |
-| **GAP-2** | **Offline Sync & Conflict UX Gap**: Most engineering papers optimize merge math while neglecting clear UI status feedback and non-technical conflict resolution. | `chen2022syncux`, `bhat2024conflictui`, `kleppmann2019localfirst` |
-| **GAP-3** | **Local-First Schema & Privacy Gap**: Integrating forward-compatible schema lenses with E2EE local persistence remains under-evaluated empirically. | `litt2020cambria`, `alvarez2024privacy`, `kleppmann2019localfirst`, `santos2023offlinepwa` |
+| **GAP-1** | **Compact Delta-State & Memory Efficiency Gap**: Bridging theoretical CRDT convergence guarantees with low-memory, fast replay on everyday devices remains an active engineering challenge. | `shapiro2011crdt`, `almeida2015delta`, `almeida2018delta`, `almeida2024approaches` |
+| **GAP-2** | **Rich-Text Intent & Selective Undo Gap**: Collaborative editors must handle concurrent formatting spans and selective undo cleanly without degrading runtime performance. | `yu2015undo`, `litt2022peritext`, `gentle2025egwalker`, `kleppmann2019localfirst` |
+| **GAP-3** | **Trust & Byzantine Resilience in Local-First Apps Gap**: Decentralized collaboration without central servers demands stronger integrity guarantees against faulty or malicious peers. | `kleppmann2019localfirst`, `kleppmann2022bft`, `almeida2024approaches` |
