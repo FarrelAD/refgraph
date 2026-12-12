@@ -1,0 +1,104 @@
+:root {
+  /* shadcn/ui-inspired Light Mode Palette (Blue primary accent, flat surfaces) */
+  --bg: #ffffff;
+  --bg-canvas: #f8fafc;
+  --bg-muted: #f1f5f9;
+  --bg-hover: #f1f5f9;
+  --bg-active: #e2e8f0;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  --text: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --primary-border: #bfdbfe;
+  --primary-foreground: #ffffff;
+  --ring: rgba(37, 99, 235, 0.28);
+
+  /* Flat Semantic Graph Tokens (calibrated for light canvas contrast) */
+  --c-paper: #2563eb;
+  --c-paper-soft: #eff6ff;
+  --c-paper-border: #bfdbfe;
+  --c-paper-text: #1d4ed8;
+
+  --c-tier2: #0891b2;
+  --c-tier2-soft: #ecfeff;
+  --c-tier2-border: #a5f3fc;
+  --c-tier2-text: #0e7490;
+
+  --c-challenge: #d97706;
+  --c-challenge-soft: #fffbeb;
+  --c-challenge-border: #fde68a;
+  --c-challenge-text: #b45309;
+
+  --c-theme: #ca8a04;
+  --c-theme-soft: #fefce8;
+  --c-theme-border: #fef08a;
+  --c-theme-text: #a16207;
+
+  --c-gap: #e11d48;
+  --c-gap-soft: #fff1f2;
+  --c-gap-border: #fecdd3;
+  --c-gap-text: #be123c;
+
+  --c-macro: #be123c;
+  --c-macro-soft: #ffe4e6;
+  --c-macro-border: #fda4af;
+  --c-macro-text: #9f1239;
+
+  --c-rq: #7c3aed;
+  --c-rq-soft: #f5f3ff;
+  --c-rq-border: #ddd6fe;
+  --c-rq-text: #6d28d9;
+
+  --c-ro: #059669;
+  --c-ro-soft: #ecfdf5;
+  --c-ro-border: #a7f3d0;
+  --c-ro-text: #047857;
+
+  --c-edge: #cbd5e1;
+  --c-edge-hi: #2563eb;
+
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-lg: 8px;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --popover-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  background: var(--bg-canvas);
+  color: var(--text);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom subtle flat scrollbars */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; background-clip: content-box; }
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}

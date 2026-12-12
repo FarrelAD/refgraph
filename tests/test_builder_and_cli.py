@@ -121,6 +121,7 @@ def test_build_graph_and_diagnostics(tmp_path: Path) -> None:
     assert "Sample Research Graph" in html_output
     assert "alpha2024test" in html_output
     assert "__REFGRAPH_DATA_JSON__" not in html_output
+    assert "__REFGRAPH_TITLE__" not in html_output
 
 
 def test_cli_build_and_check(tmp_path: Path) -> None:

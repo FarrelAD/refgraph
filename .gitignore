@@ -19,3 +19,7 @@ htmlcov/
 Thumbs.db
 .vscode/
 .idea/
+
+# Frontend (Preact + Vite build tooling)
+frontend/node_modules/
+frontend/dist/
