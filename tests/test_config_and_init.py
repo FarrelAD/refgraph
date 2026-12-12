@@ -6,6 +6,7 @@ from pathlib import Path
 
 from typer.testing import CliRunner
 
+from refgraph import __version__
 from refgraph.cli import app
 from refgraph.config import detect_workspace_layout, load_workspace_config
 from refgraph.parsers import parse_paper_notes
@@ -85,4 +86,4 @@ Body text here.
 def test_cli_version_flag() -> None:
     res = runner.invoke(app, ["--version"])
     assert res.exit_code == 0
-    assert "refgraph 0.1.0" in res.output
+    assert f"refgraph {__version__}" in res.output

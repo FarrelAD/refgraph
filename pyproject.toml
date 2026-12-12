@@ -1,6 +1,6 @@
 [project]
 name = "refgraph"
-version = "0.1.0"
+version = "0.2.0"
 description = "Interactive research reference synthesis, alignment (benang merah), and coverage visualizer"
 readme = "README.md"
 license = { text = "MIT" }
