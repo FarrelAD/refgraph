@@ -13,7 +13,7 @@ Bibliometric tools like Connected Papers or ResearchRabbit map *who cites whom*,
 **`refgraph`** solves this as a lightweight companion to [`refman`](https://github.com/FarrelAD/refman) (or standalone in any BibTeX project):
 - **Reads what you already maintain**: BibTeX (`.bib`), optional `references.lock.json` from `refman`, Markdown reading notes (YAML frontmatter or `- **Key**: Value`), literature matrices, and alignment matrices.
 - **Portable declarative mode**: Add optional `[[themes]]`, `[[gaps]]`, `[[objectives]]`, and `[[edges]]` blocks in `refgraph.toml` for repositories without Markdown synthesis tables.
-- **Zero-CDN offline HTML output**: Generates a single self-contained `.refgraph/index.html` with no Node.js build step and no external CDN calls.
+- **Zero-CDN offline HTML output**: Generates a single self-contained `.refgraph/index.html` with no external CDN calls and no Node.js required at runtime (UI source lives in `frontend/` using Preact + TypeScript + Vite).
 
 ---
 
@@ -78,7 +78,7 @@ You can also download the `.zip` / `.tar.gz` archive directly from [GitHub Relea
 
 ```bash
 # Install globally with uv (latest release tag or main branch)
-uv tool install git+https://github.com/FarrelAD/refgraph@v0.1.0
+uv tool install git+https://github.com/FarrelAD/refgraph@v0.2.0
 uv tool install git+https://github.com/FarrelAD/refgraph
 
 # Or run without installing (uvx)
