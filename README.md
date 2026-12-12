@@ -17,6 +17,31 @@ Bibliometric tools like Connected Papers or ResearchRabbit map *who cites whom*,
 
 ---
 
+## Preview
+
+Generated from the included generic demo workspace ([`examples/demo/`](examples/demo/)):
+
+**Alignment Graph (*Benang Merah*)** — click any paper, challenge, gap, RQ, or RO to trace its complete upstream/downstream lineage and inspect verified claims:
+
+![Alignment Graph highlighting lineage from a paper through challenges, gaps, RQ, and RO with the Inspector Drawer open](assets/screenshots/alignment-graph.png)
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/screenshots/paper-network.png" alt="Force-directed Paper Network colored by publication year showing clusters and an isolated orphan paper" />
+      <br />
+      <sub><strong>Paper Network</strong> — force-directed similarity graph linked by shared themes, challenges, and gaps (colored by publication year; orphan papers float isolated).</sub>
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/screenshots/coverage-dashboard.png" alt="Coverage & Diagnostics Dashboard with KPI cards, heatmap matrix, and orphan/health panels" />
+      <br />
+      <sub><strong>Coverage &amp; Diagnostics</strong> — KPI summary, sortable heatmap (<code>Papers × Gaps/Challenges/ROs/Themes</code>), and orphan / missing-note / unresolved-citekey checks.</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
 ## Features
 
 - **Alignment Graph (*Benang Merah*)**: Layered SVG flow (`Papers → Challenges / Themes → Research Gaps → RQs → ROs`) with click-to-highlight lineage tracing, search/tier filters, SVG export, and an Inspector Drawer displaying verified claims and gap triggers.
@@ -79,6 +104,27 @@ refgraph build --json .refgraph/graph.json
 
 # 4. Build and open in your local browser
 refgraph serve
+
+# Or try it immediately on the bundled demo workspace
+refgraph serve --root examples/demo
+```
+
+Sample output from `refgraph check --root examples/demo`:
+
+```text
+refgraph Check — Demo — Local-First Collaborative Apps
+┌──────────────────────────────────────┬─────────────┐
+│ Metric                               │       Count │
+├──────────────────────────────────────┼─────────────┤
+│ Verified Papers (Core / Tier-2)      │ 10 (10 / 0) │
+│ Aligned Papers (Linked to Gap or RO) │           9 │
+│ Orphan Papers (0 Gap & 0 RO links)   │           1 │
+│ Missing Reading Notes                │           0 │
+│ Research Gaps / Challenges / Themes  │  6 / 3 / 14 │
+│ RQs / ROs                            │       3 / 3 │
+│ Unresolved Citekeys                  │           0 │
+└──────────────────────────────────────┴─────────────┘
+Orphan papers: taylor2026fontaudit
 ```
 
 ---

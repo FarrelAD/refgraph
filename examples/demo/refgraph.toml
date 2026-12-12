@@ -1,0 +1,10 @@
+[project]
+title = "Demo — Local-First Collaborative Apps"
+output_dir = ".refgraph"
+min_coverage_threshold = 3
+
+[sources]
+bibtex = ["references.bib"]
+notes_dir = "research/notes"
+matrix = "research/02-literature-matrix.md"
+alignment = "research/03-problem-alignment.md"
