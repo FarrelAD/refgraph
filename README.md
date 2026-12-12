@@ -1,5 +1,7 @@
 # `refgraph`
 
+<img src="assets/refgraph-mascot.png" alt="Refgraph mascot: a friendly snake connecting colored research graph nodes" width="220">
+
 [![CI](https://github.com/FarrelAD/refgraph/actions/workflows/ci.yml/badge.svg)](https://github.com/FarrelAD/refgraph/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/FarrelAD/refgraph)](https://github.com/FarrelAD/refgraph/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
