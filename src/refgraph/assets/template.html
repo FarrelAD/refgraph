@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>__REFGRAPH_TITLE__ — refgraph</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-panel: #111827;
+      --bg-card: #1e293b;
+      --bg-hover: #273549;
+      --border: #334155;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #3b82f6;
+      --c-paper: #3b82f6;
+      --c-tier2: #06b6d4;
+      --c-challenge: #f59e0b;
+      --c-theme: #eab308;
+      --c-gap: #f43f5e;
+      --c-macro: #fb7185;
+      --c-rq: #8b5cf6;
+      --c-ro: #10b981;
+      --c-edge: #475569;
+      --c-edge-hi: #38bdf8;
+      --shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+    body.light {
+      --bg: #f8fafc;
+      --bg-panel: #ffffff;
+      --bg-card: #f1f5f9;
+      --bg-hover: #e2e8f0;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --c-edge: #cbd5e1;
+      --c-edge-hi: #0284c7;
+      --shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+    }
+    .app {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 18px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      color: #fff;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.4px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .brand small {
+      color: var(--text-muted);
+      font-size: 11px;
+      display: block;
+    }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--bg-card);
+      padding: 4px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .search-input {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      width: 210px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--bg-hover); }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .workspace {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      position: relative;
+    }
+    .main-pane {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      position: relative;
+    }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+    .toolbar label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+    }
+    .toolbar select, .toolbar input[type="range"] {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 3px 6px;
+      font-size: 12px;
+    }
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: auto;
+      flex-wrap: wrap;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .view-panel {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      min-height: 0;
+      position: relative;
+    }
+    .view-panel.active { display: flex; }
+    .svg-stage {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at 20% 20%, rgba(59,130,246,0.06), transparent 45%), var(--bg);
+      cursor: grab;
+    }
+    .svg-stage:active { cursor: grabbing; }
+    .svg-stage svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .tooltip {
+      position: fixed;
+      pointer-events: none;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      max-width: 320px;
+      box-shadow: var(--shadow);
+      z-index: 999;
+      display: none;
+      line-height: 1.4;
+    }
+    /* Inspector Drawer */
+    .inspector {
+      width: 360px;
+      background: var(--bg-panel);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      flex-shrink: 0;
+      transition: width 0.2s;
+    }
+    .inspector.collapsed { width: 0; border-left: none; overflow: hidden; }
+    .inspector-head {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .inspector-body {
+      padding: 14px;
+      overflow-y: auto;
+      flex: 1;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      margin: 2px 4px 2px 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .pill.clickable { cursor: pointer; }
+    .pill.clickable:hover { border-color: var(--accent); }
+    .sec-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+      margin: 14px 0 6px;
+      font-weight: 700;
+    }
+    .claim-list {
+      margin: 0;
+      padding-left: 16px;
+    }
+    .claim-list li { margin-bottom: 6px; }
+    .quote-box {
+      background: var(--bg-card);
+      border-left: 3px solid var(--c-gap);
+      padding: 8px 10px;
+      border-radius: 0 6px 6px 0;
+      font-size: 12px;
+      color: var(--text);
+    }
+    /* Dashboard & Matrix */
+    .dashboard-scroll {
+      flex: 1;
+      overflow: auto;
+      padding: 18px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .kpi-card .val {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+    .kpi-card .lbl {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .card-head h2 {
+      margin: 0;
+      font-size: 14px;
+    }
+    .matrix-wrap {
+      overflow-x: auto;
+    }
+    table.heatmap {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+    }
+    table.heatmap th, table.heatmap td {
+      border: 1px solid var(--border);
+      padding: 5px 7px;
+      text-align: center;
+    }
+    table.heatmap th {
+      background: var(--bg-card);
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    table.heatmap td.row-label {
+      text-align: left;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      white-space: nowrap;
+      cursor: pointer;
+      background: var(--bg-panel);
+    }
+    table.heatmap td.row-label:hover { color: var(--accent); }
+    table.heatmap td.cell-0 { background: transparent; color: var(--text-muted); opacity: 0.3; }
+    table.heatmap td.cell-1 { background: rgba(59, 130, 246, 0.35); color: #fff; font-weight: 700; cursor: pointer; }
+    table.heatmap td.cell-2 { background: rgba(16, 185, 129, 0.55); color: #fff; font-weight: 700; cursor: pointer; }
+    body.light table.heatmap td.cell-1 { background: rgba(59, 130, 246, 0.25); color: #1e3a8a; }
+    body.light table.heatmap td.cell-2 { background: rgba(16, 185, 129, 0.32); color: #065f46; }
+    .diag-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .diag-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 12px;
+    }
+    .diag-box h3 { margin: 0 0 8px; font-size: 12.5px; }
+    .ok-text { color: var(--c-ro); font-weight: 600; }
+    .warn-text { color: var(--c-gap); font-weight: 600; }
+    a { color: #60a5fa; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .node-group { cursor: pointer; transition: opacity 0.18s; }
+    .edge-path { transition: opacity 0.18s, stroke 0.18s; fill: none; }
+    .dimmed { opacity: 0.1 !important; }
+    .highlighted { opacity: 1 !important; }
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <span class="brand-badge">REFGRAPH</span>
+      <div>
+        <h1 id="app-title">__REFGRAPH_TITLE__</h1>
+        <small id="app-meta">Loading workspace graph...</small>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="alignment">Alignment Graph</button>
+      <button class="tab-btn" data-tab="network">Paper Network</button>
+      <button class="tab-btn" data-tab="dashboard">Coverage &amp; Diagnostics</button>
+    </div>
+    <div class="header-actions">
+      <input id="global-search" class="search-input" type="search" placeholder="Search citekey, title, theme, gap..." />
+      <button id="btn-theme" class="btn" title="Toggle Light/Dark">Theme</button>
+      <button id="btn-inspector" class="btn" title="Toggle Inspector">Inspector</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <div class="main-pane">
+      <!-- TAB 1: ALIGNMENT GRAPH -->
+      <section id="view-alignment" class="view-panel active">
+        <div class="toolbar">
+          <label>Middle Layer:
+            <select id="align-mid-mode">
+              <option value="challenge">Challenges (Literature Matrix)</option>
+              <option value="theme">Themes (Reading Notes)</option>
+              <option value="none">Direct (Papers → Gaps → RQ → RO)</option>
+            </select>
+          </label>
+          <label>Tier:
+            <select id="align-tier-filter">
+              <option value="all">All Verified</option>
+              <option value="core">Core Only</option>
+              <option value="tier2">Tier-2 Only</option>
+            </select>
+          </label>
+          <button id="align-clear" class="btn">Clear Selection</button>
+          <button id="align-reset" class="btn">Reset Zoom</button>
+          <button id="align-export" class="btn">Export SVG</button>
+          <div class="legend">
+            <span class="legend-item"><span class="dot" style="background:var(--c-paper)"></span>Core Paper</span>
+            <span class="legend-item"><span class="dot" style="background:var(--c-tier2)"></span>Tier-2</span>
+            <span class="legend-item"><span class="dot" style="background:var(--c-challenge)"></span>Challenge/Theme</span>
+            <span class="legend-item"><span class="dot" style="background:var(--c-gap)"></span>Gap</span>
+            <span class="legend-item"><span class="dot" style="background:var(--c-rq)"></span>RQ</span>
+            <span class="legend-item"><span class="dot" style="background:var(--c-ro)"></span>RO</span>
+          </div>
+        </div>
+        <div class="svg-stage" id="stage-alignment">
+          <svg id="svg-alignment" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+      </section>
+
+      <!-- TAB 2: PAPER NETWORK -->
+      <section id="view-network" class="view-panel">
+        <div class="toolbar">
+          <label>Min Shared Links:
+            <input id="net-min-shared" type="range" min="1" max="8" value="3" />
+            <strong id="net-min-shared-val">3</strong>
+          </label>
+          <label>Color by:
+            <select id="net-color-mode">
+              <option value="tier">Tier (Core vs Tier-2)</option>
+              <option value="year">Publication Year</option>
+            </select>
+          </label>
+          <button id="net-relayout" class="btn">Re-run Layout</button>
+          <button id="net-export" class="btn">Export SVG</button>
+          <span id="net-stats" style="margin-left:auto;color:var(--text-muted)"></span>
+        </div>
+        <div class="svg-stage" id="stage-network">
+          <svg id="svg-network" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+      </section>
+
+      <!-- TAB 3: COVERAGE & DIAGNOSTICS -->
+      <section id="view-dashboard" class="view-panel">
+        <div class="dashboard-scroll">
+          <div class="kpi-grid" id="kpi-grid"></div>
+          <div class="card">
+            <div class="card-head">
+              <h2>Coverage Heatmap Matrix</h2>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                <select id="matrix-kind" class="btn">
+                  <option value="gaps">Papers × Research Gaps</option>
+                  <option value="challenges">Papers × Challenges</option>
+                  <option value="ros">Papers × Research Objectives (RO)</option>
+                  <option value="themes">Papers × Themes</option>
+                </select>
+                <select id="matrix-sort" class="btn">
+                  <option value="year">Sort: Year</option>
+                  <option value="count">Sort: Link Count</option>
+                  <option value="alpha">Sort: Citekey</option>
+                </select>
+              </div>
+            </div>
+            <div class="matrix-wrap" id="matrix-container"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Workspace Health &amp; Orphan Diagnostics</h2>
+            </div>
+            <div class="diag-grid" id="diag-grid"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="inspector" id="inspector">
+      <div class="inspector-head">
+        <strong id="insp-heading">Inspector</strong>
+        <button id="insp-close" class="btn" style="padding:2px 7px">×</button>
+      </div>
+      <div class="inspector-body" id="insp-body">
+        <p style="color:var(--text-muted)">Click any paper, challenge, theme, gap, RQ, or RO node to inspect its details and trace its alignment lineage.</p>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script id="refgraph-data" type="application/json">__REFGRAPH_DATA_JSON__</script>
+<script>
+(function () {
+  const DATA = JSON.parse(document.getElementById("refgraph-data").textContent);
+
+  const papersById = new Map(DATA.papers.map(p => [p.id, p]));
+  const conceptsById = new Map(DATA.concepts.map(c => [c.id, c]));
+  const allNodesById = new Map([...papersById, ...conceptsById]);
+
+  const state = {
+    activeTab: "alignment",
+    selectedId: null,
+    search: "",
+    alignMid: "challenge",
+    alignTier: "all",
+    netMinShared: 3,
+    netColor: "tier",
+    matrixKind: "gaps",
+    matrixSort: "year",
+  };
+
+  const COLOR = {
+    paperCore: "var(--c-paper)",
+    paperTier2: "var(--c-tier2)",
+    challenge: "var(--c-challenge)",
+    theme: "var(--c-theme)",
+    gap: "var(--c-gap)",
+    macro_gap: "var(--c-macro)",
+    rq: "var(--c-rq)",
+    ro: "var(--c-ro)",
+  };
+
+  const s = DATA.diagnostics.summary;
+  document.getElementById("app-meta").textContent =
+    `${s.total_papers} papers (${s.core_papers} core, ${s.tier2_papers} tier-2) · ${s.gaps} gaps · ${s.ros} ROs · generated ${DATA.generated_at}`;
+
+  // Tooltip helpers
+  const tooltip = document.getElementById("tooltip");
+  function showTip(evt, htmlText) {
+    tooltip.innerHTML = htmlText;
+    tooltip.style.display = "block";
+    const x = Math.min(evt.clientX + 14, window.innerWidth - 340);
+    const y = Math.min(evt.clientY + 14, window.innerHeight - 120);
+    tooltip.style.left = x + "px";
+    tooltip.style.top = y + "px";
+  }
+  function hideTip() { tooltip.style.display = "none"; }
+
+  function esc(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  // Pan/Zoom helper for an SVG viewport <g>
+  function enablePanZoom(stageEl, svgEl, vpGroup) {
+    const view = { x: 24, y: 20, k: 1 };
+    function apply() {
+      vpGroup.setAttribute("transform", `translate(${view.x},${view.y}) scale(${view.k})`);
+    }
+    apply();
+
+    let dragging = false, sx = 0, sy = 0;
+    stageEl.addEventListener("mousedown", (e) => {
+      if (e.target.closest(".node-group")) return;
+      dragging = true;
+      sx = e.clientX - view.x;
+      sy = e.clientY - view.y;
+    });
+    window.addEventListener("mousemove", (e) => {
+      if (!dragging) return;
+      view.x = e.clientX - sx;
+      view.y = e.clientY - sy;
+      apply();
+    });
+    window.addEventListener("mouseup", () => { dragging = false; });
+    stageEl.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      const rect = svgEl.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      const factor = e.deltaY < 0 ? 1.1 : 0.9;
+      const nk = Math.max(0.25, Math.min(2.8, view.k * factor));
+      view.x = mx - ((mx - view.x) / view.k) * nk;
+      view.y = my - ((my - view.y) / view.k) * nk;
+      view.k = nk;
+      apply();
+    }, { passive: false });
+
+    return {
+      reset(fitW, fitH) {
+        const rect = stageEl.getBoundingClientRect();
+        if (fitW && fitH && rect.width > 0 && rect.height > 0) {
+          const scale = Math.min(1, (rect.width - 40) / fitW, (rect.height - 40) / fitH);
+          view.k = Math.max(0.4, scale);
+          view.x = Math.max(20, (rect.width - fitW * view.k) / 2);
+          view.y = 20;
+        } else {
+          view.x = 24; view.y = 20; view.k = 1;
+        }
+        apply();
+      }
+    };
+  }
+
+  function exportSvg(svgEl, filename) {
+    const clone = svgEl.cloneNode(true);
+    clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+    const blob = new Blob([clone.outerHTML], { type: "image/svg+xml;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+
+  // =========================================================================
+  // INSPECTOR
+  // =========================================================================
+  const inspectorEl = document.getElementById("inspector");
+  const inspHeading = document.getElementById("insp-heading");
+  const inspBody = document.getElementById("insp-body");
+
+  function selectNode(id) {
+    state.selectedId = id;
+    inspectorEl.classList.remove("collapsed");
+    renderInspector(id);
+    applyAlignmentHighlight();
+    applyNetworkHighlight();
+  }
+
+  function renderInspector(id) {
+    if (!id || !allNodesById.has(id)) {
+      inspHeading.textContent = "Inspector";
+      inspBody.innerHTML = `<p style="color:var(--text-muted)">Click any node to inspect details and trace lineage.</p>`;
+      return;
+    }
+    const node = allNodesById.get(id);
+    if (node.kind === "paper") {
+      inspHeading.textContent = node.citekey;
+      const linkedConcepts = DATA.edges
+        .filter(e => e.source === node.id)
+        .map(e => ({ edge: e, target: conceptsById.get(e.target) }))
+        .filter(x => x.target);
+
+      const gaps = linkedConcepts.filter(x => x.target.kind === "gap" || x.target.kind === "macro_gap");
+      const challenges = linkedConcepts.filter(x => x.target.kind === "challenge");
+      const directRos = linkedConcepts.filter(x => x.target.kind === "ro");
+
+      inspBody.innerHTML = `
+        <div>
+          <span class="pill" style="border-color:${node.tier === 'core' ? 'var(--c-paper)' : 'var(--c-tier2)'}">${esc(node.tier.toUpperCase())}</span>
+          ${node.year ? `<span class="pill">${node.year}</span>` : ""}
+          ${node.paper_type ? `<span class="pill">${esc(node.paper_type)}</span>` : ""}
+        </div>
+        <h3 style="margin:10px 0 6px;font-size:14px;line-height:1.35">${esc(node.title)}</h3>
+        ${node.authors ? `<div style="color:var(--text-muted);font-size:12px;margin-bottom:4px">${esc(node.authors)}</div>` : ""}
+        ${node.venue ? `<div style="color:var(--text-muted);font-size:11.5px;margin-bottom:6px"><em>${esc(node.venue)}</em></div>` : ""}
+        ${node.url ? `<div style="margin-bottom:8px"><a href="${esc(node.url)}" target="_blank" rel="noopener">${esc(node.doi || node.url)} ↗</a></div>` : ""}
+        ${node.context ? `<div class="sec-title">Context</div><div>${esc(node.context)}</div>` : ""}
+        <div class="sec-title">Linked Gaps (${gaps.length})</div>
+        <div>${gaps.length ? gaps.map(x => `<span class="pill clickable" data-jump="${esc(x.target.id)}">${esc(x.target.short_label || x.target.id)}</span>`).join("") : "<span style='color:var(--text-muted)'>None</span>"}</div>
+        <div class="sec-title">Linked Challenges (${challenges.length})</div>
+        <div>${challenges.length ? challenges.map(x => `<span class="pill clickable" data-jump="${esc(x.target.id)}">${esc(x.target.short_label)}</span>`).join("") : "<span style='color:var(--text-muted)'>None</span>"}</div>
+        ${directRos.length ? `<div class="sec-title">Direct Method/Metric Links to RO</div><div>${directRos.map(x => `<span class="pill clickable" data-jump="${esc(x.target.id)}">${esc(x.target.short_label)}</span>`).join("")}</div>` : ""}
+        <div class="sec-title">Themes (${node.themes.length})</div>
+        <div>${node.themes.length ? node.themes.map(t => `<span class="pill">${esc(t)}</span>`).join("") : "<span style='color:var(--text-muted)'>None</span>"}</div>
+        ${node.claims.length ? `<div class="sec-title">Verified Claims (${node.claims.length})</div><ul class="claim-list">${node.claims.map(c => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}
+        ${node.gap_trigger ? `<div class="sec-title">Critical Reflection / Gap Trigger</div><div class="quote-box">${esc(node.gap_trigger)}</div>` : ""}
+        ${node.note_path ? `<div class="sec-title">Note File</div><code>${esc(node.note_path)}</code>` : ""}
+      `;
+    } else {
+      inspHeading.textContent = node.short_label || node.id;
+      const incoming = DATA.edges.filter(e => e.target === node.id).map(e => allNodesById.get(e.source)).filter(Boolean);
+      const outgoing = DATA.edges.filter(e => e.source === node.id).map(e => allNodesById.get(e.target)).filter(Boolean);
+      const supportingPapers = incoming.filter(n => n.kind === "paper");
+
+      inspBody.innerHTML = `
+        <div><span class="pill">${esc(node.kind.toUpperCase())}</span> <span class="pill">${esc(node.id)}</span></div>
+        <h3 style="margin:10px 0 8px;font-size:14px;line-height:1.35">${esc(node.label)}</h3>
+        ${node.description ? `<p style="margin:0 0 10px">${esc(node.description)}</p>` : ""}
+        ${node.meta && node.meta.method ? `<div class="sec-title">Method / Artifact</div><div>${esc(node.meta.method)}</div>` : ""}
+        ${node.meta && node.meta.metrics ? `<div class="sec-title">Metrics &amp; Target</div><div>${esc(node.meta.metrics)}</div>` : ""}
+        <div class="sec-title">Supporting Papers (${supportingPapers.length})</div>
+        <div>${supportingPapers.length ? supportingPapers.map(p => `<span class="pill clickable" data-jump="${esc(p.id)}">${esc(p.citekey)} (${p.year || "?"})</span>`).join("") : "<span style='color:var(--text-muted)'>None directly linked</span>"}</div>
+        ${outgoing.length ? `<div class="sec-title">Connects To (${outgoing.length})</div><div>${outgoing.map(o => `<span class="pill clickable" data-jump="${esc(o.id)}">${esc(o.short_label || o.id)}</span>`).join("")}</div>` : ""}
+      `;
+    }
+    inspBody.querySelectorAll("[data-jump]").forEach(el => {
+      el.addEventListener("click", () => selectNode(el.getAttribute("data-jump")));
+    });
+  }
+
+  // =========================================================================
+  // TAB 1: ALIGNMENT GRAPH (BENANG MERAH)
+  // =========================================================================
+  const svgAlign = document.getElementById("svg-alignment");
+  const stageAlign = document.getElementById("stage-alignment");
+  let alignPanZoom = null;
+  let alignCurrentEdges = [];
+  let alignVisibleIds = new Set();
+
+  function renderAlignmentGraph() {
+    svgAlign.innerHTML = "";
+    const vp = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    svgAlign.appendChild(vp);
+
+    const papers = DATA.papers.filter(p => {
+      if (state.alignTier === "core") return p.tier === "core";
+      if (state.alignTier === "tier2") return p.tier !== "core";
+      return true;
+    });
+    const paperIds = new Set(papers.map(p => p.id));
+
+    const midNodes = state.alignMid === "challenge"
+      ? DATA.concepts.filter(c => c.kind === "challenge")
+      : state.alignMid === "theme"
+        ? DATA.concepts.filter(c => c.kind === "theme")
+        : [];
+    const gapNodes = DATA.concepts.filter(c => c.kind === "gap" || c.kind === "macro_gap");
+    const rqNodes = DATA.concepts.filter(c => c.kind === "rq");
+    const roNodes = DATA.concepts.filter(c => c.kind === "ro");
+
+    const columns = [
+      { title: `Papers (${papers.length})`, items: papers, w: 195 },
+      ...(midNodes.length ? [{ title: `${state.alignMid === "challenge" ? "Challenges" : "Themes"} (${midNodes.length})`, items: midNodes, w: 225 }] : []),
+      { title: `Research Gaps (${gapNodes.length})`, items: gapNodes, w: 215 },
+      ...(rqNodes.length ? [{ title: `RQs (${rqNodes.length})`, items: rqNodes, w: 195 }] : []),
+      ...(roNodes.length ? [{ title: `ROs (${roNodes.length})`, items: roNodes, w: 205 }] : []),
+    ];
+
+    const colGap = 95;
+    const rowH = 34;
+    const padY = 44;
+    const maxRows = Math.max(...columns.map(c => c.items.length), 1);
+    const totalH = Math.max(540, maxRows * rowH + padY * 2);
+
+    const pos = new Map();
+    let curX = 20;
+    alignVisibleIds = new Set();
+
+    columns.forEach(col => {
+      const hdr = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      hdr.setAttribute("x", curX);
+      hdr.setAttribute("y", 22);
+      hdr.setAttribute("fill", "var(--text-muted)");
+      hdr.setAttribute("font-size", "12");
+      hdr.setAttribute("font-weight", "700");
+      hdr.textContent = col.title;
+      vp.appendChild(hdr);
+
+      const spacing = col.items.length > 1
+        ? Math.max(rowH, (totalH - padY * 2) / col.items.length)
+        : rowH;
+      const startY = padY + (totalH - padY * 2 - spacing * (col.items.length - 1)) / 2;
+
+      col.items.forEach((item, idx) => {
+        const y = col.items.length === 1 ? totalH / 2 : startY + idx * spacing;
+        pos.set(item.id, { x: curX, y, w: col.w, h: 26, item });
+        alignVisibleIds.add(item.id);
+      });
+      curX += col.w + colGap;
+    });
+
+    const totalW = curX;
+
+    // Collect visible edges
+    alignCurrentEdges = DATA.edges.filter(e => {
+      if (!pos.has(e.source) || !pos.has(e.target)) return false;
+      if (papersById.has(e.source) && !paperIds.has(e.source)) return false;
+      return true;
+    });
+
+    const edgeLayer = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    vp.appendChild(edgeLayer);
+
+    alignCurrentEdges.forEach(e => {
+      const a = pos.get(e.source);
+      const b = pos.get(e.target);
+      const x1 = a.x + a.w;
+      const y1 = a.y + a.h / 2;
+      const x2 = b.x;
+      const y2 = b.y + b.h / 2;
+      const dx = Math.max(40, (x2 - x1) * 0.45);
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`);
+      path.setAttribute("class", "edge-path");
+      path.setAttribute("stroke", "var(--c-edge)");
+      path.setAttribute("stroke-width", e.kind === "aligns_to_ro" || e.kind === "addresses_gap" ? "2" : "1.1");
+      path.setAttribute("opacity", "0.45");
+      path.dataset.source = e.source;
+      path.dataset.target = e.target;
+      edgeLayer.appendChild(path);
+    });
+
+    const nodeLayer = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    vp.appendChild(nodeLayer);
+
+    pos.forEach((box, id) => {
+      const item = box.item;
+      const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      g.setAttribute("class", "node-group");
+      g.dataset.id = id;
+
+      const fill = item.kind === "paper"
+        ? (item.tier === "core" ? COLOR.paperCore : COLOR.paperTier2)
+        : (COLOR[item.kind] || COLOR.theme);
+
+      const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+      rect.setAttribute("x", box.x);
+      rect.setAttribute("y", box.y);
+      rect.setAttribute("width", box.w);
+      rect.setAttribute("height", box.h);
+      rect.setAttribute("rx", "6");
+      rect.setAttribute("fill", "var(--bg-card)");
+      rect.setAttribute("stroke", fill);
+      rect.setAttribute("stroke-width", "1.6");
+      g.appendChild(rect);
+
+      const accentBar = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+      accentBar.setAttribute("x", box.x);
+      accentBar.setAttribute("y", box.y);
+      accentBar.setAttribute("width", "5");
+      accentBar.setAttribute("height", box.h);
+      accentBar.setAttribute("rx", "2");
+      accentBar.setAttribute("fill", fill);
+      g.appendChild(accentBar);
+
+      const txt = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      txt.setAttribute("x", box.x + 12);
+      txt.setAttribute("y", box.y + 17);
+      txt.setAttribute("fill", "var(--text)");
+      txt.setAttribute("font-size", "11");
+      txt.setAttribute("font-weight", item.kind === "paper" ? "500" : "600");
+      const rawText = item.kind === "paper"
+        ? `${item.citekey} (${item.year || "?"})`
+        : (item.short_label || item.label);
+      const maxChars = Math.floor((box.w - 18) / 6.3);
+      txt.textContent = rawText.length > maxChars ? rawText.slice(0, maxChars - 1) + "…" : rawText;
+      g.appendChild(txt);
+
+      g.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        selectNode(id);
+      });
+      g.addEventListener("mousemove", (ev) => {
+        const sub = item.kind === "paper" ? item.title : item.label;
+        showTip(ev, `<strong>${esc(rawText)}</strong><br/><span style="color:var(--text-muted)">${esc(sub)}</span>`);
+      });
+      g.addEventListener("mouseleave", hideTip);
+
+      nodeLayer.appendChild(g);
+    });
+
+    alignPanZoom = enablePanZoom(stageAlign, svgAlign, vp);
+    alignPanZoom.reset(totalW, totalH);
+    applyAlignmentHighlight();
+  }
+
+  function getConnectedLineage(startId, edges) {
+    const outAdj = new Map();
+    const inAdj = new Map();
+    edges.forEach(e => {
+      if (!outAdj.has(e.source)) outAdj.set(e.source, []);
+      if (!inAdj.has(e.target)) inAdj.set(e.target, []);
+      outAdj.get(e.source).push(e.target);
+      inAdj.get(e.target).push(e.source);
+    });
+    const visited = new Set([startId]);
+    // Forward BFS
+    let q = [startId];
+    while (q.length) {
+      const cur = q.shift();
+      (outAdj.get(cur) || []).forEach(nxt => {
+        if (!visited.has(nxt)) { visited.add(nxt); q.push(nxt); }
+      });
+    }
+    // Backward BFS
+    q = [startId];
+    const backVisited = new Set([startId]);
+    while (q.length) {
+      const cur = q.shift();
+      (inAdj.get(cur) || []).forEach(prev => {
+        if (!backVisited.has(prev)) { backVisited.add(prev); visited.add(prev); q.push(prev); }
+      });
+    }
+    return visited;
+  }
+
+  function matchesSearch(id) {
+    if (!state.search) return true;
+    const q = state.search.toLowerCase();
+    const n = allNodesById.get(id);
+    if (!n) return false;
+    const hay = n.kind === "paper"
+      ? `${n.citekey} ${n.title} ${n.authors} ${n.year} ${n.themes.join(" ")} ${n.paper_type}`.toLowerCase()
+      : `${n.id} ${n.label} ${n.description}`.toLowerCase();
+    return hay.includes(q);
+  }
+
+  function applyAlignmentHighlight() {
+    const hasSel = state.selectedId && alignVisibleIds.has(state.selectedId);
+    const lineage = hasSel ? getConnectedLineage(state.selectedId, alignCurrentEdges) : null;
+    const hasQuery = Boolean(state.search);
+
+    svgAlign.querySelectorAll(".node-group").forEach(el => {
+      const id = el.dataset.id;
+      const keep = (!lineage || lineage.has(id)) && (!hasQuery || matchesSearch(id));
+      el.classList.toggle("dimmed", !keep);
+      el.classList.toggle("highlighted", keep && (hasSel || hasQuery));
+    });
+    svgAlign.querySelectorAll(".edge-path").forEach(el => {
+      const sId = el.dataset.source;
+      const tId = el.dataset.target;
+      const keep = lineage
+        ? (lineage.has(sId) && lineage.has(tId))
+        : (!hasQuery || matchesSearch(sId) || matchesSearch(tId));
+      el.classList.toggle("dimmed", !keep);
+      if (lineage && keep) {
+        el.setAttribute("stroke", "var(--c-edge-hi)");
+        el.setAttribute("opacity", "0.95");
+      } else {
+        el.setAttribute("stroke", "var(--c-edge)");
+        el.setAttribute("opacity", "0.45");
+      }
+    });
+  }
+
+  // =========================================================================
+  // TAB 2: PAPER NETWORK (FORCE-DIRECTED)
+  // =========================================================================
+  const svgNet = document.getElementById("svg-network");
+  const stageNet = document.getElementById("stage-network");
+  let netLinksActive = [];
+
+  function yearColor(year) {
+    if (!year) return "#64748b";
+    if (year <= 2022) return "#6366f1";
+    if (year === 2023) return "#3b82f6";
+    if (year === 2024) return "#06b6d4";
+    if (year === 2025) return "#10b981";
+    return "#f59e0b";
+  }
+
+  function renderPaperNetwork() {
+    svgNet.innerHTML = "";
+    const vp = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    svgNet.appendChild(vp);
+
+    const rect = stageNet.getBoundingClientRect();
+    const W = Math.max(820, rect.width || 960);
+    const H = Math.max(540, rect.height || 620);
+
+    const minShared = state.netMinShared;
+    netLinksActive = DATA.paper_similarity.filter(e => e.shared_count >= minShared);
+
+    document.getElementById("net-stats").textContent =
+      `${DATA.papers.length} papers · ${netLinksActive.length} links (≥ ${minShared} shared themes/challenges/gaps)`;
+
+    const degree = new Map(DATA.papers.map(p => [p.id, 0]));
+    netLinksActive.forEach(e => {
+      degree.set(e.source, (degree.get(e.source) || 0) + 1);
+      degree.set(e.target, (degree.get(e.target) || 0) + 1);
+    });
+
+    // Deterministic circular init + spring-repulsion simulation
+    const nodes = DATA.papers.map((p, i) => {
+      const angle = (2 * Math.PI * i) / Math.max(1, DATA.papers.length);
+      const r = Math.min(W, H) * 0.34;
+      return {
+        id: p.id,
+        paper: p,
+        x: W / 2 + r * Math.cos(angle),
+        y: H / 2 + r * Math.sin(angle),
+        vx: 0,
+        vy: 0,
+        radius: 10 + Math.min(12, (degree.get(p.id) || 0) * 1.1),
+      };
+    });
+    const nodeById = new Map(nodes.map(n => [n.id, n]));
+
+    for (let iter = 0; iter < 180; iter++) {
+      // Repulsion
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const a = nodes[i], b = nodes[j];
+          let dx = b.x - a.x, dy = b.y - a.y;
+          const dist2 = dx * dx + dy * dy + 0.1;
+          const dist = Math.sqrt(dist2);
+          const rep = 4200 / dist2;
+          const fx = (dx / dist) * rep;
+          const fy = (dy / dist) * rep;
+          a.vx -= fx; a.vy -= fy;
+          b.vx += fx; b.vy += fy;
+        }
+      }
+      // Springs
+      netLinksActive.forEach(e => {
+        const a = nodeById.get(e.source), b = nodeById.get(e.target);
+        if (!a || !b) return;
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+        const targetDist = Math.max(85, 190 - e.shared_count * 14);
+        const f = (dist - targetDist) * 0.015;
+        const fx = (dx / dist) * f, fy = (dy / dist) * f;
+        a.vx += fx; a.vy += fy;
+        b.vx -= fx; b.vy -= fy;
+      });
+      // Center gravity + damping
+      nodes.forEach(n => {
+        n.vx += (W / 2 - n.x) * 0.004;
+        n.vy += (H / 2 - n.y) * 0.004;
+        n.vx *= 0.84;
+        n.vy *= 0.84;
+        n.x += n.vx;
+        n.y += n.vy;
+      });
+    }
+
+    const edgeLayer = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    vp.appendChild(edgeLayer);
+    const nodeLayer = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    vp.appendChild(nodeLayer);
+
+    const edgeEls = netLinksActive.map(e => {
+      const a = nodeById.get(e.source), b = nodeById.get(e.target);
+      const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      line.setAttribute("x1", a.x); line.setAttribute("y1", a.y);
+      line.setAttribute("x2", b.x); line.setAttribute("y2", b.y);
+      line.setAttribute("class", "edge-path");
+      line.setAttribute("stroke", "var(--c-edge)");
+      line.setAttribute("stroke-width", Math.min(4.5, 0.8 + e.shared_count * 0.45));
+      line.setAttribute("opacity", "0.55");
+      line.dataset.source = e.source;
+      line.dataset.target = e.target;
+      line.addEventListener("mousemove", (ev) => {
+        showTip(
+          ev,
+          `<strong>${esc(e.source)} ↔ ${esc(e.target)}</strong><br/>` +
+          `Shared: <strong>${e.shared_count}</strong> (Jaccard ${e.jaccard})<br/>` +
+          (e.shared_gaps.length ? `Gaps: ${esc(e.shared_gaps.join(", "))}<br/>` : "") +
+          (e.shared_challenges.length ? `Challenges: ${esc(e.shared_challenges.length)}<br/>` : "") +
+          (e.shared_themes.length ? `Themes: ${esc(e.shared_themes.join(", "))}` : "")
+        );
+      });
+      line.addEventListener("mouseleave", hideTip);
+      edgeLayer.appendChild(line);
+      return { e, line };
+    });
+
+    nodes.forEach(n => {
+      const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      g.setAttribute("class", "node-group");
+      g.dataset.id = n.id;
+
+      const fill = state.netColor === "year"
+        ? yearColor(n.paper.year)
+        : (n.paper.tier === "core" ? COLOR.paperCore : COLOR.paperTier2);
+
+      const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      circle.setAttribute("cx", n.x);
+      circle.setAttribute("cy", n.y);
+      circle.setAttribute("r", n.radius);
+      circle.setAttribute("fill", fill);
+      circle.setAttribute("stroke", "var(--bg-panel)");
+      circle.setAttribute("stroke-width", "2");
+      g.appendChild(circle);
+
+      const lbl = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      lbl.setAttribute("x", n.x);
+      lbl.setAttribute("y", n.y + n.radius + 13);
+      lbl.setAttribute("text-anchor", "middle");
+      lbl.setAttribute("fill", "var(--text)");
+      lbl.setAttribute("font-size", "10.5");
+      lbl.textContent = n.paper.citekey;
+      g.appendChild(lbl);
+
+      g.addEventListener("click", (ev) => { ev.stopPropagation(); selectNode(n.id); });
+      g.addEventListener("mousemove", (ev) => {
+        showTip(ev, `<strong>${esc(n.paper.citekey)} (${n.paper.year || "?"})</strong><br/><span style="color:var(--text-muted)">${esc(n.paper.title)}</span>`);
+      });
+      g.addEventListener("mouseleave", hideTip);
+
+      nodeLayer.appendChild(g);
+    });
+
+    enablePanZoom(stageNet, svgNet, vp);
+    applyNetworkHighlight();
+  }
+
+  function applyNetworkHighlight() {
+    const sel = state.selectedId && papersById.has(state.selectedId) ? state.selectedId : null;
+    const neighbors = new Set();
+    if (sel) {
+      neighbors.add(sel);
+      netLinksActive.forEach(e => {
+        if (e.source === sel) neighbors.add(e.target);
+        if (e.target === sel) neighbors.add(e.source);
+      });
+    }
+    const hasQuery = Boolean(state.search);
+    svgNet.querySelectorAll(".node-group").forEach(el => {
+      const id = el.dataset.id;
+      const keep = (!sel || neighbors.has(id)) && (!hasQuery || matchesSearch(id));
+      el.classList.toggle("dimmed", !keep);
+    });
+    svgNet.querySelectorAll(".edge-path").forEach(el => {
+      const sId = el.dataset.source, tId = el.dataset.target;
+      const keep = sel ? (sId === sel || tId === sel) : (!hasQuery || matchesSearch(sId) || matchesSearch(tId));
+      el.classList.toggle("dimmed", !keep);
+      el.setAttribute("stroke", sel && keep ? "var(--c-edge-hi)" : "var(--c-edge)");
+    });
+  }
+
+  // =========================================================================
+  // TAB 3: COVERAGE & DIAGNOSTICS DASHBOARD
+  // =========================================================================
+  function renderDashboard() {
+    const sum = DATA.diagnostics.summary;
+    const linkedPct = sum.total_papers ? Math.round((sum.linked_papers / sum.total_papers) * 100) : 0;
+    document.getElementById("kpi-grid").innerHTML = `
+      <div class="kpi-card"><div class="lbl">Verified Papers</div><div class="val">${sum.total_papers}</div><div class="lbl">${sum.core_papers} core · ${sum.tier2_papers} tier-2</div></div>
+      <div class="kpi-card"><div class="lbl">Aligned Papers</div><div class="val" style="color:var(--c-ro)">${linkedPct}%</div><div class="lbl">${sum.linked_papers} of ${sum.total_papers} linked</div></div>
+      <div class="kpi-card"><div class="lbl">Orphan Papers</div><div class="val" style="color:${sum.orphan_papers ? 'var(--c-gap)' : 'var(--c-ro)'}">${sum.orphan_papers}</div><div class="lbl">0 Gap &amp; 0 RO links</div></div>
+      <div class="kpi-card"><div class="lbl">Research Gaps</div><div class="val" style="color:var(--c-gap)">${sum.gaps}</div><div class="lbl">${sum.challenges} challenges · ${sum.themes} themes</div></div>
+      <div class="kpi-card"><div class="lbl">Objectives (RO)</div><div class="val" style="color:var(--c-ro)">${sum.ros}</div><div class="lbl">${sum.rqs} RQs · ${sum.edges} edges</div></div>
+    `;
+
+    renderMatrixTable();
+    renderDiagnostics();
+  }
+
+  function renderMatrixTable() {
+    const mat = DATA.matrices[state.matrixKind];
+    if (!mat || !mat.columns.length) {
+      document.getElementById("matrix-container").innerHTML = `<p style="color:var(--text-muted)">No items available for this matrix.</p>`;
+      return;
+    }
+    const rows = [...mat.rows].filter(r => !state.search || matchesSearch(r.id));
+    rows.sort((a, b) => {
+      if (state.matrixSort === "count") {
+        const ca = a.values.filter(v => v > 0).length;
+        const cb = b.values.filter(v => v > 0).length;
+        return cb - ca || (a.year || 9999) - (b.year || 9999);
+      }
+      if (state.matrixSort === "alpha") return a.label.localeCompare(b.label);
+      return (a.year || 9999) - (b.year || 9999) || a.label.localeCompare(b.label);
+    });
+
+    const colTotals = mat.columns.map((_, ci) => rows.reduce((acc, r) => acc + (r.values[ci] > 0 ? 1 : 0), 0));
+
+    let htmlStr = `<table class="heatmap"><thead><tr><th style="text-align:left">Paper</th><th>Year</th>`;
+    mat.columns.forEach((c, ci) => {
+      htmlStr += `<th data-col-id="${esc(c.id)}" title="${esc(c.full_label)}">${esc(c.label)}<br/><small style="color:var(--text-muted)">(${colTotals[ci]})</small></th>`;
+    });
+    htmlStr += `<th>Total</th></tr></thead><tbody>`;
+
+    rows.forEach(r => {
+      const rowTotal = r.values.filter(v => v > 0).length;
+      htmlStr += `<tr><td class="row-label" data-row-id="${esc(r.id)}">${esc(r.label)}</td><td>${r.year || "?"}</td>`;
+      r.values.forEach((v, ci) => {
+        const cls = v === 2 ? "cell-2" : v === 1 ? "cell-1" : "cell-0";
+        const sym = v === 2 ? "★" : v === 1 ? "●" : "·";
+        htmlStr += `<td class="${cls}" data-row-id="${esc(r.id)}" data-col-id="${esc(mat.columns[ci].id)}" title="${esc(r.label)} → ${esc(mat.columns[ci].full_label)}">${sym}</td>`;
+      });
+      htmlStr += `<td><strong>${rowTotal}</strong></td></tr>`;
+    });
+    htmlStr += `</tbody></table>`;
+
+    const container = document.getElementById("matrix-container");
+    container.innerHTML = htmlStr;
+    container.querySelectorAll("[data-row-id]").forEach(el => {
+      el.addEventListener("click", () => selectNode(el.getAttribute("data-row-id")));
+    });
+    container.querySelectorAll("th[data-col-id]").forEach(el => {
+      el.addEventListener("click", () => selectNode(el.getAttribute("data-col-id")));
+    });
+  }
+
+  function renderDiagnostics() {
+    const d = DATA.diagnostics;
+    const orphanHtml = d.orphan_papers.length
+      ? d.orphan_papers.map(id => `<span class="pill clickable" data-jump="${esc(id)}">${esc(id)}</span>`).join("")
+      : `<span class="ok-text">All verified papers are linked to at least one Gap or RO.</span>`;
+
+    const noNoteHtml = d.papers_without_notes.length
+      ? d.papers_without_notes.map(id => `<span class="pill clickable" data-jump="${esc(id)}">${esc(id)}</span>`).join("")
+      : `<span class="ok-text">Every verified paper has a reading note.</span>`;
+
+    const thinGapHtml = d.thin_gaps.length
+      ? d.thin_gaps.map(g => `<div><span class="pill clickable" data-jump="${esc(g.id)}">${esc(g.id)}</span> ${g.paper_count} paper(s)</div>`).join("")
+      : `<span class="ok-text">All gaps meet the ≥ ${d.min_coverage_threshold} papers threshold.</span>`;
+
+    const thinRoHtml = d.thin_objectives.length
+      ? d.thin_objectives.map(r => `<div><span class="pill clickable" data-jump="${esc(r.id)}">${esc(r.id)}</span> ${r.paper_count} paper(s)</div>`).join("")
+      : `<span class="ok-text">All objectives meet the ≥ ${d.min_coverage_threshold} papers threshold.</span>`;
+
+    const unresHtml = d.unresolved_citekeys.length
+      ? d.unresolved_citekeys.map(u => `<div><code>${esc(u.citekey)}</code> in ${esc(u.referenced_in)} (${esc(u.target)})</div>`).join("")
+      : `<span class="ok-text">Zero unresolved citekeys across all parsed files.</span>`;
+
+    const grid = document.getElementById("diag-grid");
+    grid.innerHTML = `
+      <div class="diag-box"><h3>Orphan References (${d.orphan_papers.length})</h3>${orphanHtml}</div>
+      <div class="diag-box"><h3>Missing Reading Notes (${d.papers_without_notes.length})</h3>${noNoteHtml}</div>
+      <div class="diag-box"><h3>Thin Gaps (&lt; ${d.min_coverage_threshold} papers)</h3>${thinGapHtml}</div>
+      <div class="diag-box"><h3>Thin Objectives (&lt; ${d.min_coverage_threshold} papers)</h3>${thinRoHtml}</div>
+      <div class="diag-box"><h3>Unresolved Citekeys (${d.unresolved_citekeys.length})</h3>${unresHtml}</div>
+    `;
+    grid.querySelectorAll("[data-jump]").forEach(el => {
+      el.addEventListener("click", () => selectNode(el.getAttribute("data-jump")));
+    });
+  }
+
+  // =========================================================================
+  // EVENT WIRING
+  // =========================================================================
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".view-panel").forEach(v => v.classList.remove("active"));
+      btn.classList.add("active");
+      state.activeTab = btn.dataset.tab;
+      document.getElementById(`view-${state.activeTab}`).classList.add("active");
+      if (state.activeTab === "network") renderPaperNetwork();
+      if (state.activeTab === "dashboard") renderDashboard();
+    });
+  });
+
+  document.getElementById("global-search").addEventListener("input", (e) => {
+    state.search = e.target.value.trim();
+    applyAlignmentHighlight();
+    applyNetworkHighlight();
+    if (state.activeTab === "dashboard") renderMatrixTable();
+  });
+
+  document.getElementById("btn-theme").addEventListener("click", () => {
+    document.body.classList.toggle("light");
+  });
+  document.getElementById("btn-inspector").addEventListener("click", () => {
+    inspectorEl.classList.toggle("collapsed");
+  });
+  document.getElementById("insp-close").addEventListener("click", () => {
+    inspectorEl.classList.add("collapsed");
+  });
+
+  document.getElementById("align-mid-mode").addEventListener("change", (e) => {
+    state.alignMid = e.target.value;
+    renderAlignmentGraph();
+  });
+  document.getElementById("align-tier-filter").addEventListener("change", (e) => {
+    state.alignTier = e.target.value;
+    renderAlignmentGraph();
+  });
+  document.getElementById("align-clear").addEventListener("click", () => {
+    state.selectedId = null;
+    renderInspector(null);
+    applyAlignmentHighlight();
+    applyNetworkHighlight();
+  });
+  document.getElementById("align-reset").addEventListener("click", () => {
+    renderAlignmentGraph();
+  });
+  document.getElementById("align-export").addEventListener("click", () => {
+    exportSvg(svgAlign, "refgraph-alignment.svg");
+  });
+
+  document.getElementById("net-min-shared").addEventListener("input", (e) => {
+    state.netMinShared = parseInt(e.target.value, 10);
+    document.getElementById("net-min-shared-val").textContent = state.netMinShared;
+    renderPaperNetwork();
+  });
+  document.getElementById("net-color-mode").addEventListener("change", (e) => {
+    state.netColor = e.target.value;
+    renderPaperNetwork();
+  });
+  document.getElementById("net-relayout").addEventListener("click", renderPaperNetwork);
+  document.getElementById("net-export").addEventListener("click", () => {
+    exportSvg(svgNet, "refgraph-paper-network.svg");
+  });
+
+  document.getElementById("matrix-kind").addEventListener("change", (e) => {
+    state.matrixKind = e.target.value;
+    renderMatrixTable();
+  });
+  document.getElementById("matrix-sort").addEventListener("change", (e) => {
+    state.matrixSort = e.target.value;
+    renderMatrixTable();
+  });
+
+  // Initial render
+  renderAlignmentGraph();
+  renderDashboard();
+})();
+</script>
+</body>
+</html>
