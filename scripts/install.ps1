@@ -1,13 +1,13 @@
 # Standalone installer for refgraph (Windows x86_64).
 # Usage:
-#   irm https://github.com/FarrelAD/refgraph/releases/latest/download/install.ps1 | iex
+#   irm https://github.com/LostDocument/refgraph/releases/latest/download/install.ps1 | iex
 # Optional env vars:
 #   $env:REFGRAPH_VERSION      Release tag (e.g. v0.1.0) or "latest" (default: latest)
 #   $env:REFGRAPH_INSTALL_DIR  Destination directory (default: $env:LOCALAPPDATA\refgraph\bin)
 
 $ErrorActionPreference = "Stop"
 
-$Repo = "FarrelAD/refgraph"
+$Repo = "LostDocument/refgraph"
 $Version = if ($env:REFGRAPH_VERSION) { $env:REFGRAPH_VERSION } else { "latest" }
 $InstallDir = if ($env:REFGRAPH_INSTALL_DIR) {
     $env:REFGRAPH_INSTALL_DIR

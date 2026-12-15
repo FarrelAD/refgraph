@@ -1,14 +1,14 @@
 #!/bin/sh
 # Standalone installer for refgraph (macOS & Linux).
 # Usage:
-#   curl -LsSf https://github.com/FarrelAD/refgraph/releases/latest/download/install.sh | sh
+#   curl -LsSf https://github.com/LostDocument/refgraph/releases/latest/download/install.sh | sh
 # Optional env vars:
 #   REFGRAPH_VERSION      Release tag (e.g. v0.1.0) or "latest" (default: latest)
 #   REFGRAPH_INSTALL_DIR  Destination bin directory (default: $HOME/.local/bin)
 
 set -eu
 
-REPO="FarrelAD/refgraph"
+REPO="LostDocument/refgraph"
 VERSION="${REFGRAPH_VERSION:-latest}"
 INSTALL_DIR="${REFGRAPH_INSTALL_DIR:-$HOME/.local/bin}"
 

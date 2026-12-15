@@ -37,9 +37,9 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/FarrelAD/refgraph"
-Repository = "https://github.com/FarrelAD/refgraph"
-Issues = "https://github.com/FarrelAD/refgraph/issues"
+Homepage = "https://github.com/LostDocument/refgraph"
+Repository = "https://github.com/LostDocument/refgraph"
+Issues = "https://github.com/LostDocument/refgraph/issues"
 
 [project.scripts]
 refgraph = "refgraph.cli:app"
