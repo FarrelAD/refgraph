@@ -4,7 +4,7 @@ Contributions, bug reports, and feature ideas are welcome!
 
 ## Development Setup
 
-1. Install [`uv`](https://docs.astral.sh/uv/).
+1. Install [`uv`](https://docs.astral.sh/uv/) (the repo pins Python `3.14` via `.python-version` and supports `>=3.12`). For frontend development, use **Node.js 24** and **pnpm 11**.
 2. Clone the repository and sync dev dependencies:
    ```bash
    git clone https://github.com/reftools/refgraph
@@ -23,9 +23,16 @@ Contributions, bug reports, and feature ideas are welcome!
    uv run pytest -v
    uv run pip-audit
    ```
+5. If modifying `frontend/`, build the embedded offline UI bundle (`src/refgraph/assets/template.html`):
+   ```bash
+   cd frontend
+   pnpm install --frozen-lockfile
+   pnpm run typecheck
+   pnpm run build
+   ```
 
 ## Guidelines
 
-- Keep the generated HTML UI 100% offline-capable (no external CDN dependencies or build step).
+- Keep the generated HTML UI 100% offline-capable at runtime (no external CDN dependencies).
 - Keep all automated tests offline and deterministic.
 - Follow standard Python typing and `ruff` formatting rules.
