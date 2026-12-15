@@ -2,15 +2,15 @@
 
 <img src="assets/refgraph-mascot.png" alt="Refgraph mascot: a friendly snake connecting colored research graph nodes" width="220">
 
-[![CI](https://github.com/LostDocument/refgraph/actions/workflows/ci.yml/badge.svg)](https://github.com/LostDocument/refgraph/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/LostDocument/refgraph)](https://github.com/LostDocument/refgraph/releases)
+[![CI](https://github.com/reftools/refgraph/actions/workflows/ci.yml/badge.svg)](https://github.com/reftools/refgraph/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/reftools/refgraph)](https://github.com/reftools/refgraph/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 > **See how your literature connects to your research objectives** — turn BibTeX files, reading notes, and synthesis matrices into an interactive, offline alignment graph (*benang merah*), paper similarity network, and orphan-reference dashboard.
 
 Bibliometric tools like Connected Papers or ResearchRabbit map *who cites whom*, not *how a paper supports your specific research gap, question, or objective*. Once a thesis or literature review grows past ~15–20 papers, flat Markdown tables make it hard to spot orphan references, thinly supported objectives, or clusters of overlapping papers.
 
-**`refgraph`** solves this as a lightweight companion to [`refman`](https://github.com/LostDocument/refman) (or standalone in any BibTeX project):
+**`refgraph`** solves this as a lightweight companion to [`refman`](https://github.com/reftools/refman) (or standalone in any BibTeX project):
 - **Reads what you already maintain**: BibTeX (`.bib`), optional `references.lock.json` from `refman`, Markdown reading notes (YAML frontmatter or `- **Key**: Value`), literature matrices, and alignment matrices.
 - **Portable declarative mode**: Add optional `[[themes]]`, `[[gaps]]`, `[[objectives]]`, and `[[edges]]` blocks in `refgraph.toml` for repositories without Markdown synthesis tables.
 - **Zero-CDN offline HTML output**: Generates a single self-contained `.refgraph/index.html` with no external CDN calls and no Node.js required at runtime (UI source lives in `frontend/` using Preact + TypeScript + Vite).
@@ -56,21 +56,21 @@ Generated from the included generic demo workspace ([`examples/demo/`](examples/
 
 ### Standalone Binary (No Python, `uv`, or `git` required)
 
-Prebuilt standalone executables are published on [GitHub Releases](https://github.com/LostDocument/refgraph/releases) for Windows (`x86_64`), macOS (`arm64` & `x86_64`), and Linux (`x86_64`), verified against `SHA256SUMS.txt`.
+Prebuilt standalone executables are published on [GitHub Releases](https://github.com/reftools/refgraph/releases) for Windows (`x86_64`), macOS (`arm64` & `x86_64`), and Linux (`x86_64`), verified against `SHA256SUMS.txt`.
 
 **Windows (PowerShell):**
 
 ```powershell
-irm https://github.com/LostDocument/refgraph/releases/latest/download/install.ps1 | iex
+irm https://github.com/reftools/refgraph/releases/latest/download/install.ps1 | iex
 ```
 
 **macOS & Linux:**
 
 ```bash
-curl -LsSf https://github.com/LostDocument/refgraph/releases/latest/download/install.sh | sh
+curl -LsSf https://github.com/reftools/refgraph/releases/latest/download/install.sh | sh
 ```
 
-You can also download the `.zip` / `.tar.gz` archive directly from [GitHub Releases](https://github.com/LostDocument/refgraph/releases) and place `refgraph` (`refgraph.exe`) on your `PATH`.
+You can also download the `.zip` / `.tar.gz` archive directly from [GitHub Releases](https://github.com/reftools/refgraph/releases) and place `refgraph` (`refgraph.exe`) on your `PATH`.
 
 > **Note:** Standalone binaries are currently unsigned. On Windows SmartScreen, choose *More info -> Run anyway*; on macOS Gatekeeper, run `xattr -d com.apple.quarantine "$(which refgraph)"` if prompted.
 
@@ -78,14 +78,14 @@ You can also download the `.zip` / `.tar.gz` archive directly from [GitHub Relea
 
 ```bash
 # Install globally with uv (latest release tag or main branch)
-uv tool install git+https://github.com/LostDocument/refgraph@v0.2.0
-uv tool install git+https://github.com/LostDocument/refgraph
+uv tool install git+https://github.com/reftools/refgraph@v0.2.0
+uv tool install git+https://github.com/reftools/refgraph
 
 # Or run without installing (uvx)
-uvx --from git+https://github.com/LostDocument/refgraph refgraph --help
+uvx --from git+https://github.com/reftools/refgraph refgraph --help
 
 # Or install with pip
-pip install git+https://github.com/LostDocument/refgraph
+pip install git+https://github.com/reftools/refgraph
 ```
 
 ---
@@ -181,7 +181,7 @@ bibtex = ["references.bib"]
 ## Development
 
 ```bash
-git clone https://github.com/LostDocument/refgraph
+git clone https://github.com/reftools/refgraph
 cd refgraph
 uv sync --dev
 uv run ruff check .
